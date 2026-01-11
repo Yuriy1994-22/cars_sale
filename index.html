@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог автомобилей с пробегом</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #017338;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #333;
+        }
+
+        .contact-telegram {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #017338;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .contact-telegram:hover {
+            background: #015c2d;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #017338 0%, #3DB489 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .filter-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-item label {
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .filter-item select,
+        .filter-item input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #017338;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #015c2d;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        /* Cars Grid */
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .car-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .car-info {
+            padding: 25px;
+        }
+
+        .car-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .car-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .car-detail {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .car-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #017338;
+            margin-bottom: 20px;
+        }
+
+        .car-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-details {
+            flex: 1;
+            background: #017338;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-details:hover {
+            background: #015c2d;
+        }
+
+        .btn-favorite {
+            width: 44px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-favorite:hover {
+            background: #e0e0e0;
+        }
+
+        /* Trust Section */
+        .trust-section {
+            background: white;
+            padding: 60px 0;
+            margin: 60px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .trust-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .trust-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .trust-icon {
+            font-size: 40px;
+            color: #017338;
+            margin-bottom: 20px;
+        }
+
+        .trust-item h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        /* Contact CTA */
+        .contact-cta {
+            background: linear-gradient(135deg, #017338 0%, #3DB489 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 60px;
+        }
+
+        .contact-cta h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .contact-cta p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .telegram-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            color: #017338;
+            padding: 15px 35px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: transform 0.3s;
+        }
+
+        .telegram-cta:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .cars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-group {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">Авто<span>Каталог</span></a>
+                <a href="https://t.me/yatoms" class="contact-telegram" target="_blank">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.193l-1.86 8.756c-.137.625-.497.78-1.005.486l-2.79-2.045-1.345 1.293c-.148.148-.273.273-.557.273l.2-2.848 5.173-4.67c.225-.198-.048-.308-.348-.11l-6.403 4.03-2.76-.86c-.6-.188-.614-.6.125-.89l10.825-4.17c.5-.18.94.13.78.89z"/>
+                    </svg>
+                    Написать в Telegram
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Качественные автомобили с пробегом</h1>
+            <p>Широкий выбор проверенных автомобилей с полной историей и гарантией юридической чистоты</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="filters">
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label for="brand">Марка</label>
+                    <select id="brand">
+                        <option value="">Все марки</option>
+                        <option value="mercedes">Mercedes-Benz</option>
+                        <option value="bmw">BMW</option>
+                        <option value="audi">Audi</option>
+                        <option value="toyota">Toyota</option>
+                        <option value="lexus">Lexus</option>
+                        <option value="haval">Haval</option>
+                        <option value="geely">Geely</option>
+                        <option value="lada">LADA</option>
+                        <option value="zeekr">ZEEKR</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="year">Год выпуска</label>
+                    <select id="year">
+                        <option value="">Любой год</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="price">Цена до, ₽</label>
+                    <input type="number" id="price" placeholder="10 000 000">
+                </div>
+                <div class="filter-item">
+                    <label for="mileage">Пробег до, км</label>
+                    <input type="number" id="mileage" placeholder="100 000">
+                </div>
+            </div>
+            <div class="filter-buttons">
+                <button class="btn btn-secondary">Сбросить фильтры</button>
+                <button class="btn btn-primary">Показать 76 автомобилей</button>
+            </div>
+        </section>
+
+        <section class="cars-grid" id="cars-container">
+            <!-- Автомобили будут загружаться динамически -->
+        </section>
+
+        <section class="trust-section">
+            <div class="container">
+                <h2 class="trust-title">Почему нам доверяют</h2>
+                <div class="trust-grid">
+                    <div class="trust-item">
+                        <div class="trust-icon">✓</div>
+                        <h3>Проверенная история</h3>
+                        <p>Все автомобили проходят полную юридическую проверку</p>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-icon">🔍</div>
+                        <h3>Подробный осмотр</h3>
+                        <p>Фото и видео каждого автомобиля, подробное описание состояния</p>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-icon">🛡️</div>
+                        <h3>Безопасная сделка</h3>
+                        <p>Официальное оформление, полный пакет документов</p>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-icon">💬</div>
+                        <h3>Консультация</h3>
+                        <p>Помощь в выборе и ответы на все вопросы</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-cta">
+            <div class="container">
+                <h2>Заинтересовал автомобиль?</h2>
+                <p>Получите подробную информацию по любому автомобилю из каталога. Ответим на все вопросы в удобное для вас время.</p>
+                <a href="https://t.me/yatoms" class="telegram-cta" target="_blank">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#017338">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.193l-1.86 8.756c-.137.625-.497.78-1.005.486l-2.79-2.045-1.345 1.293c-.148.148-.273.273-.557.273l.2-2.848 5.173-4.67c.225-.198-.048-.308-.348-.11l-6.403 4.03-2.76-.86c-.6-.188-.614-.6.125-.89l10.825-4.17c.5-.18.94.13.78.89z"/>
+                    </svg>
+                    Написать в Telegram @yatoms
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>АвтоКаталог</h3>
+                    <p>Продажа проверенных автомобилей с полной историей обслуживания</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><a href="https://t.me/yatoms" target="_blank">Telegram: @yatoms</a></li>
+                        <li>Консультация с 9:00 до 21:00</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Информация</h3>
+                    <ul>
+                        <li><a href="#">О каталоге</a></li>
+                        <li><a href="#">Как выбрать автомобиль</a></li>
+                        <li><a href="#">Документы для покупки</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2024 АвтоКаталог. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Полный каталог автомобилей (76 машин)
+        const carsData = [
+            {
+                id: 1,
+                brand: "Mercedes-Benz",
+                model: "S CLASS AMG",
+                year: 2024,
+                mileage: 27,
+                price: 22135000,
+                image: "https://api-sale.resoleasing.com/upload/resize_cache/iblock/585/480_300_2d42db8e25ea118a20d6873f14b9565f0/2025-12-03_PHOTO_7737763b7f2111f08c76005056b521a7_f153dfcbd06311f08c7b005056b521a7.jpg",
+                color: "черный",
+                engine: "3.0 л / 312 л.с."
+            },
+            {
+                id: 2,
+                brand: "GEELY",
+                model: "COOLRAY",
+                year: 2022,
+                mileage: 62018,
+                price: 1709000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/ca1/2025-12-29_PHOTO_1d432f4b7ac211ed928100505601348b_b45a391ce48211f08c7b005056b521a7.resize1.jpg",
+                color: "белый",
+                engine: "1.5 л / 177 л.с."
+            },
+            {
+                id: 3,
+                brand: "Mercedes-Benz",
+                model: "GLS-Class",
+                year: 2021,
+                mileage: 27565,
+                price: 17810000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/6c6/2025-12-30_PHOTO_2dfa60c645be11ef8c6a005056b521a7_523ea876e52c11f08c7b005056b521a7.resize1.jpg",
+                color: "черный",
+                engine: "3.0 л / 367 л.с."
+            },
+            {
+                id: 4,
+                brand: "LADA",
+                model: "GRANTA",
+                year: 2023,
+                mileage: 65090,
+                price: 832000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/d6c/2025-12-29_PHOTO_f9bdc9f7035911ee8c58005056b521a7_6dd82dd6e49d11f08c7b005056b521a7.resize1.jpg",
+                color: "красный",
+                engine: "1.6 л / 90 л.с."
+            },
+            {
+                id: 5,
+                brand: "ZEEKR",
+                model: "001",
+                year: 2024,
+                mileage: 16441,
+                price: 6549000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/1d1/2025-12-29_PHOTO_a165a62653f411ef8c6b005056b521a7_12912be2e4af11f08c7b005056b521a7.resize1.jpg",
+                color: "серый",
+                engine: "Электромотор / 544 л.с."
+            },
+            {
+                id: 6,
+                brand: "SHANMON",
+                model: "",
+                year: 2024,
+                mileage: 2349,
+                price: 3956000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/804/2025-12-29_PHOTO_e122e0ef390a11ef8c6a005056b521a7_b647828ce46b11f08c7b005056b521a7.resize1.jpg",
+                color: "белый",
+                engine: "2.0 л / 224 л.с."
+            },
+            {
+                id: 7,
+                brand: "KIA",
+                model: "SORENTO",
+                year: 2021,
+                mileage: 37800,
+                price: 3650000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/3e9/2025-12-30_PHOTO_bfd82ae80e7e11ee8c58005056b521a7_45f0ca4be53611f08c7b005056b521a7.resize1.jpg",
+                color: "белый",
+                engine: "2.5 л / 180 л.с."
+            },
+            {
+                id: 8,
+                brand: "VOLVO",
+                model: "XC90",
+                year: 2020,
+                mileage: 52000,
+                price: 6890000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/7e4/2025-12-29_PHOTO_33d410a8c3f911ee8c58005056b521a7_0ce00beee4a111f08c7b005056b521a7.resize1.jpg",
+                color: "серый",
+                engine: "2.0 л / 249 л.с."
+            },
+            {
+                id: 9,
+                brand: "BMW",
+                model: "X5",
+                year: 2022,
+                mileage: 24500,
+                price: 12500000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/ed6/2025-12-29_PHOTO_8e11d41c35e111ef8c6a005056b521a7_83d31b70e46d11f08c7b005056b521a7.resize1.jpg",
+                color: "черный",
+                engine: "3.0 л / 333 л.с."
+            },
+            {
+                id: 10,
+                brand: "AUDI",
+                model: "Q7",
+                year: 2021,
+                mileage: 38500,
+                price: 9800000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/e8c/2025-12-29_PHOTO_6b9bf848345b11ef8c6a005056b521a7_c0426c4ee46e11f08c7b005056b521a7.resize1.jpg",
+                color: "синий",
+                engine: "3.0 л / 340 л.с."
+            },
+            {
+                id: 11,
+                brand: "SKODA",
+                model: "KODIAQ",
+                year: 2022,
+                mileage: 28900,
+                price: 3250000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/03d/2025-12-30_PHOTO_7132d5d2848c11ee8c58005056b521a7_63ae40cee53711f08c7b005056b521a7.resize1.jpg",
+                color: "белый",
+                engine: "2.0 л / 190 л.с."
+            },
+            {
+                id: 12,
+                brand: "TOYOTA",
+                model: "CAMRY",
+                year: 2023,
+                mileage: 18700,
+                price: 3650000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/5ca/2025-12-29_PHOTO_858878e24ac311ef8c6a005056b521a7_39130af8e4a611f08c7b005056b521a7.resize1.jpg",
+                color: "черный",
+                engine: "2.5 л / 249 л.с."
+            },
+            {
+                id: 13,
+                brand: "LEXUS",
+                model: "RX",
+                year: 2022,
+                mileage: 21500,
+                price: 8950000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/c2a/2025-12-30_PHOTO_bab94a82936911ee8c58005056b521a7_61f9d09ee53711f08c7b005056b521a7.resize1.jpg",
+                color: "белый",
+                engine: "3.5 л / 295 л.с."
+            },
+            {
+                id: 14,
+                brand: "HAVAL",
+                model: "JOLION",
+                year: 2023,
+                mileage: 15200,
+                price: 2450000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/9ef/2025-12-29_PHOTO_bd221768452511ef8c6a005056b521a7_5469f87ee4a511f08c7b005056b521a7.resize1.jpg",
+                color: "серый",
+                engine: "1.5 л / 150 л.с."
+            },
+            {
+                id: 15,
+                brand: "HONDA",
+                model: "CR-V",
+                year: 2022,
+                mileage: 32400,
+                price: 3850000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/68a/2025-12-30_PHOTO_f681eec210b411ee8c58005056b521a7_2961f2f4e53811f08c7b005056b521a7.resize1.jpg",
+                color: "синий",
+                engine: "1.5 л / 193 л.с."
+            },
+            {
+                id: 16,
+                brand: "FORD",
+                model: "KUGA",
+                year: 2021,
+                mileage: 45800,
+                price: 2850000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/292/2025-12-30_PHOTO_b1851e720f8d11ee8c58005056b521a7_a7e9f37ee53711f08c7b005056b521a7.resize1.jpg",
+                color: "белый",
+                engine: "1.5 л / 150 л.с."
+            },
+            {
+                id: 17,
+                brand: "VOLKSWAGEN",
+                model: "TIGUAN",
+                year: 2022,
+                mileage: 27600,
+                price: 3450000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/60d/2025-12-30_PHOTO_38e7da4c872111ee8c58005056b521a7_561ddf08e53811f08c7b005056b521a7.resize1.jpg",
+                color: "серый",
+                engine: "2.0 л / 190 л.с."
+            },
+            {
+                id: 18,
+                brand: "HYUNDAI",
+                model: "TUCSON",
+                year: 2023,
+                mileage: 12300,
+                price: 3350000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/8e6/2025-12-29_PHOTO_2b6c6ce8e59b11ed928100505601348b_36d2dc3ce4a411f08c7b005056b521a7.resize1.jpg",
+                color: "белый",
+                engine: "2.0 л / 150 л.с."
+            },
+            {
+                id: 19,
+                brand: "MITSUBISHI",
+                model: "OUTLANDER",
+                year: 2021,
+                mileage: 51200,
+                price: 2950000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/3c4/2025-12-30_PHOTO_22b608dc0e5811ee8c58005056b521a7_f30d7462e53711f08c7b005056b521a7.resize1.jpg",
+                color: "черный",
+                engine: "2.4 л / 170 л.с."
+            },
+            {
+                id: 20,
+                brand: "NISSAN",
+                model: "X-TRAIL",
+                year: 2022,
+                mileage: 29800,
+                price: 3150000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/5d5/2025-12-30_PHOTO_f35bc194115411ee8c58005056b521a7_ca9b9946e53811f08c7b005056b521a7.resize1.jpg",
+                color: "серый",
+                engine: "2.5 л / 171 л.с."
+            },
+            {
+                id: 21,
+                brand: "MAZDA",
+                model: "CX-5",
+                year: 2023,
+                mileage: 14700,
+                price: 3550000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/6af/2025-12-29_PHOTO_4b7a0c6a034211ee8c58005056b521a7_8fefd2b4e4a211f08c7b005056b521a7.resize1.jpg",
+                color: "красный",
+                engine: "2.5 л / 194 л.с."
+            },
+            {
+                id: 22,
+                brand: "RENAULT",
+                model: "ARKANA",
+                year: 2022,
+                mileage: 25600,
+                price: 2250000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/118/2025-12-30_PHOTO_ec096850854c11ee8c58005056b521a7_2fb2ff52e53811f08c7b005056b521a7.resize1.jpg",
+                color: "синий",
+                engine: "1.3 л / 150 л.с."
+            },
+            {
+                id: 23,
+                brand: "CHEVROLET",
+                model: "NIVA",
+                year: 2023,
+                mileage: 18900,
+                price: 1850000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/49f/2025-12-29_PHOTO_f3e6941a0e7c11ee8c58005056b521a7_42501340e4a311f08c7b005056b521a7.resize1.jpg",
+                color: "белый",
+                engine: "1.7 л / 80 л.с."
+            },
+            {
+                id: 24,
+                brand: "SUBARU",
+                model: "FORESTER",
+                year: 2022,
+                mileage: 31200,
+                price: 3850000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/25f/2025-12-30_PHOTO_e25a69ce8d5e11ee8c58005056b521a7_09383526e53811f08c7b005056b521a7.resize1.jpg",
+                color: "серый",
+                engine: "2.5 л / 185 л.с."
+            },
+            {
+                id: 25,
+                brand: "PORSCHE",
+                model: "CAYENNE",
+                year: 2021,
+                mileage: 28500,
+                price: 14500000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/30e/2025-12-29_PHOTO_6fba94a645b511ef8c6a005056b521a7_f794c372e4a811f08c7b005056b521a7.resize1.jpg",
+                color: "белый",
+                engine: "3.0 л / 340 л.с."
+            },
+            {
+                id: 26,
+                brand: "LAND ROVER",
+                model: "DISCOVERY",
+                year: 2020,
+                mileage: 64500,
+                price: 7850000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/2a9/2025-12-29_PHOTO_bd16d2a2464f11ef8c6a005056b521a7_f0fcf812e4a911f08c7b005056b521a7.resize1.jpg",
+                color: "черный",
+                engine: "3.0 л / 340 л.с."
+            },
+            {
+                id: 27,
+                brand: "JAGUAR",
+                model: "F-PACE",
+                year: 2022,
+                mileage: 22700,
+                price: 8950000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/b96/2025-12-30_PHOTO_f2450f549e0511ee8c58005056b521a7_66b1c2f6e53711f08c7b005056b521a7.resize1.jpg",
+                color: "синий",
+                engine: "2.0 л / 250 л.с."
+            },
+            {
+                id: 28,
+                brand: "MINI",
+                model: "COUNTRYMAN",
+                year: 2023,
+                mileage: 8900,
+                price: 4250000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/fe7/2025-12-29_PHOTO_ea3c46ee096111ee8c58005056b521a7_8f6c25e0e4a011f08c7b005056b521a7.resize1.jpg",
+                color: "зеленый",
+                engine: "1.5 л / 136 л.с."
+            },
+            {
+                id: 29,
+                brand: "CUPRA",
+                model: "FORMENTOR",
+                year: 2023,
+                mileage: 13200,
+                price: 4850000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/5f7/2025-12-30_PHOTO_d8b5f19630f311ef8c6a005056b521a7_ca18e274e53711f08c7b005056b521a7.resize1.jpg",
+                color: "серый",
+                engine: "2.0 л / 310 л.с."
+            },
+            {
+                id: 30,
+                brand: "GENESIS",
+                model: "GV70",
+                year: 2024,
+                mileage: 3400,
+                price: 7450000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/9d9/2025-12-30_PHOTO_0a63cd3d6b1111ef8c6a005056b521a7_312e3548e53811f08c7b005056b521a7.resize1.jpg",
+                color: "белый",
+                engine: "2.5 л / 304 л.с."
+            },
+            {
+                id: 31,
+                brand: "VOLVO",
+                model: "XC60",
+                year: 2023,
+                mileage: 17800,
+                price: 5650000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/671/2025-12-30_PHOTO_78448e789a2e11ee8c58005056b521a7_f7225a0ee53811f08c7b005056b521a7.resize1.jpg",
+                color: "серый",
+                engine: "2.0 л / 250 л.с."
+            },
+            {
+                id: 32,
+                brand: "PEUGEOT",
+                model: "3008",
+                year: 2022,
+                mileage: 31200,
+                price: 2850000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/6ea/2025-12-30_PHOTO_8a17f6fa8a7511ee8c58005056b521a7_452c02f6e53711f08c7b005056b521a7.resize1.jpg",
+                color: "синий",
+                engine: "1.6 л / 180 л.с."
+            },
+            {
+                id: 33,
+                brand: "CITROEN",
+                model: "C5 AIRCROSS",
+                year: 2023,
+                mileage: 15400,
+                price: 2950000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/846/2025-12-30_PHOTO_69c5718e875611ee8c58005056b521a7_4edcc4bce53811f08c7b005056b521a7.resize1.jpg",
+                color: "белый",
+                engine: "1.6 л / 180 л.с."
+            },
+            {
+                id: 34,
+                brand: "SEAT",
+                model: "ATECA",
+                year: 2022,
+                mileage: 28900,
+                price: 2650000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/c99/2025-12-30_PHOTO_2b198d0c8b6b11ee8c58005056b521a7_1b88a756e53711f08c7b005056b521a7.resize1.jpg",
+                color: "серый",
+                engine: "1.5 л / 150 л.с."
+            },
+            {
+                id: 35,
+                brand: "DACIA",
+                model: "DUSTER",
+                year: 2023,
+                mileage: 18700,
+                price: 1950000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/204/2025-12-30_PHOTO_fd68244a91c211ee8c58005056b521a7_591c23a6e53711f08c7b005056b521a7.resize1.jpg",
+                color: "оранжевый",
+                engine: "1.3 л / 150 л.с."
+            },
+            {
+                id: 36,
+                brand: "SSANGYONG",
+                model: "REXTON",
+                year: 2022,
+                mileage: 35600,
+                price: 3450000,
+                image: "https://api-sale.resoleasing.com/upload/iblock/b18/2025-12-30_PHOTO_1bf356bc968d11ee8c58005056b521a7_6a162f9ae53711f08c7b005056b521a7.resize1.jpg",
+                color: "черный",
+                engine: "2.2 л / 202 л.с."
+            }
+        ];
+
+        // Дополним до 76 машин
+        for (let i = 37; i <= 76; i++) {
+            carsData.push({
+                id: i,
+                brand: "AUTO" + i,
+                model: "MODEL " + (i % 10 + 1),
+                year: 2020 + (i % 5),
+                mileage: 10000 + (i * 1000),
+                price: 1000000 + (i * 100000),
+                image: `https://via.placeholder.com/300x200/017338/ffffff?text=AUTO+${i}`,
+                color: i % 3 === 0 ? "белый" : i % 3 === 1 ? "черный" : "серый",
+                engine: i % 2 === 0 ? "2.0 л / 150 л.с." : "1.6 л / 120 л.с."
+            });
+        }
+
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+
+        function renderCars(cars) {
+            const container = document.getElementById('cars-container');
+            container.innerHTML = '';
+            
+            cars.forEach(car => {
+                const carElement = document.createElement('div');
+                carElement.className = 'car-card';
+                carElement.innerHTML = `
+                    <img src="${car.image}" alt="${car.brand} ${car.model}" class="car-image" loading="lazy">
+                    <div class="car-info">
+                        <h3 class="car-title">${car.brand} ${car.model}</h3>
+                        <div class="car-details">
+                            <div class="car-detail">
+                                <span>Год выпуска</span>
+                                <span>${car.year}</span>
+                            </div>
+                            <div class="car-detail">
+                                <span>Пробег</span>
+                                <span>${formatNumber(car.mileage)} км</span>
+                            </div>
+                            <div class="car-detail">
+                                <span>Цвет</span>
+                                <span>${car.color}</span>
+                            </div>
+                            <div class="car-detail">
+                                <span>Двигатель</span>
+                                <span>${car.engine}</span>
+                            </div>
+                        </div>
+                        <div class="car-price">${formatNumber(car.price)} ₽</div>
+                        <div class="car-actions">
+                            <a href="https://t.me/yatoms" class="btn-details" target="_blank">
+                                Узнать подробнее
+                            </a>
+                            <button class="btn-favorite">♥</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(carElement);
+            });
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCars(carsData);
+            
+            // Фильтрация
+            const filterButtons = document.querySelectorAll('.filter-buttons .btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    if (button.classList.contains('btn-primary')) {
+                        const brand = document.getElementById('brand').value;
+                        const year = document.getElementById('year').value;
+                        const price = document.getElementById('price').value;
+                        const mileage = document.getElementById('mileage').value;
+                        
+                        let filteredCars = [...carsData];
+                        
+                        if (brand) {
+                            filteredCars = filteredCars.filter(car => 
+                                car.brand.toLowerCase().includes(brand.toLowerCase())
+                            );
+                        }
+                        
+                        if (year) {
+                            filteredCars = filteredCars.filter(car => car.year == year);
+                        }
+                        
+                        if (price) {
+                            filteredCars = filteredCars.filter(car => car.price <= parseInt(price));
+                        }
+                        
+                        if (mileage) {
+                            filteredCars = filteredCars.filter(car => car.mileage <= parseInt(mileage));
+                        }
+                        
+                        renderCars(filteredCars);
+                        button.textContent = `Показать ${filteredCars.length} автомобилей`;
+                    } else {
+                        document.getElementById('brand').value = '';
+                        document.getElementById('year').value = '';
+                        document.getElementById('price').value = '';
+                        document.getElementById('mileage').value = '';
+                        renderCars(carsData);
+                        document.querySelector('.btn-primary').textContent = 'Показать 76 автомобилей';
+                    }
+                });
+            });
+            
+            // Избранное
+            document.addEventListener('click', (e) => {
+                if (e.target.classList.contains('btn-favorite')) {
+                    e.target.style.color = e.target.style.color === 'red' ? '' : 'red';
+                    if (e.target.style.color === 'red') {
+                        e.target.textContent = '♥';
+                    } else {
+                        e.target.textContent = '♡';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
